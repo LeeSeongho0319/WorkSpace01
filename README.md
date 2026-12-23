@@ -25,12 +25,14 @@ python allocation.py                            # 비중별 월 적립
 python backtest.py                              # 삼성전자, SPY
 python backtest.py 000660.KS QQQ --start 2018-01-01 --fast 10 --slow 50
 python momentum.py --sweep                      # ETF 모멘텀 분산 전략과 민감도
+python daytrade.py --k 0.3 0.5 0.7              # 단타 전략 2종
 pytest
 ```
 
 - `backtest.py`: 20일 이동평균이 60일선 위면 보유, 아래면 현금
 - `momentum.py`: ETF 9종 중 최근 12개월 수익률 상위 3개를 매월 교체, 수익률이 0 이하면 현금
-- 신호는 종가로 계산, 체결은 다음 거래일 시가
+- `daytrade.py`: 장 초반 고점 돌파, 변동성 돌파. 당일 매수 후 마감에 매도. 5종목 모두 비용 후 손실이고, 비용이 0이어도 보유보다 낮았음
+- (이동평균, 모멘텀) 신호는 종가로 계산, 체결은 다음 거래일 시가
 - 수수료, 국내 매도 거래세, 슬리피지는 `backtest.py`의 `KR`, `US`에 있는 가정값
 - 미반영: 환율 변동, 해외주식 양도소득세, 현금 이자, 1주 단위 주문
 
