@@ -1,9 +1,27 @@
 # 주식 매매봇
 
-현재 단계: 백테스트. 주문 기능은 아직 없습니다.
+지수 ETF를 매달 적립하는 봇(KIS **모의투자** 전용)과, 그 방식을 고르기 위한 백테스트입니다.
+
+## 적립 봇
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env      # 모의투자 앱키, 계좌번호, 월 적립금 입력
+python bot.py             # 미리보기 (주문 안 함)
+python bot.py --execute   # 모의투자 주문
+python bot.py --status    # 보유 현황
+```
+
+- 목표 비중: S&P 500(SPYM) 80%, 미국 중기국채(IEF) 10%, 금(GLDM) 10%. `bot.py`의 `TARGETS`에서 변경
+- 팔지 않고, 가장 부족한 종목부터 사서 비중을 맞춥니다. 1주 단위이고 남은 예산은 다음 달로 넘깁니다.
+- 한 달에 한 번만 주문합니다. 기록은 `data/orders.json`에 남고, 접수 여부가 불확실한 주문은 다시 보내지 않습니다.
+- 접수와 체결은 다릅니다. 체결은 증권사 앱이나 `--status`로 확인하세요. 미체결 주문은 자동으로 다시 내지 않습니다.
+- 자동 실행(PC 시간이 한국 시간일 때): `40 23 * * 1-5 cd /경로/WorkSpace01 && python bot.py --execute >> bot.log 2>&1`
+
+## 백테스트
+
+```bash
+python allocation.py                            # 비중별 월 적립
 python backtest.py                              # 삼성전자, SPY
 python backtest.py 000660.KS QQQ --start 2018-01-01 --fast 10 --slow 50
 python momentum.py --sweep                      # ETF 모멘텀 분산 전략과 민감도
