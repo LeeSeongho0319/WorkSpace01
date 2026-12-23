@@ -16,7 +16,7 @@ ROOT = Path(__file__).parent
 JOURNAL = ROOT / "data" / "orders.json"
 
 # 종목: (거래소, 목표 비중). S&P 500 / 미국 중기국채 / 금
-TARGETS = {"SPYM": ("AMEX", 0.80), "IEF": ("NASD", 0.10), "GLDM": ("AMEX", 0.10)}
+TARGETS = {"SPYM": ("AMEX", 0.60), "IEF": ("NASD", 0.30), "GLDM": ("AMEX", 0.10)}
 FEE = 0.0025
 LIMIT_MARGIN = 0.005  # 현재가보다 이만큼 높은 지정가로 주문해 체결 가능성을 높인다
 

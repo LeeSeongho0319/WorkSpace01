@@ -63,8 +63,8 @@ def test_plan_stays_in_budget_and_buys_underweight():
     w = {s: x for s, (_, x) in bot.TARGETS.items()}
     plan = bot.make_plan(1000, PRICES, {}, w)
     assert sum(q * bot.limit_price(PRICES[s]) * (1 + bot.FEE) for s, q in plan.items()) <= 1000
-    assert plan["SPYM"] > plan["IEF"] == plan["GLDM"] == 1
-    assert set(bot.make_plan(500, PRICES, {"SPYM": 100}, w)) == {"IEF", "GLDM"}
+    assert plan["SPYM"] > plan["IEF"] > plan["GLDM"] == 1
+    assert "SPYM" not in bot.make_plan(500, PRICES, {"SPYM": 100}, w)
     assert bot.make_plan(50, PRICES, {}, w) == {}
 
 
@@ -93,7 +93,7 @@ def test_buys_once_per_month(env):
 def test_order_body(env):
     env()
     o = next(o for o in env.server.orders if o["PDNO"] == "IEF")
-    assert o == {"CANO": "12345678", "ACNT_PRDT_CD": "01", "OVRS_EXCG_CD": "NASD", "PDNO": "IEF", "ORD_QTY": "1",
+    assert o == {"CANO": "12345678", "ACNT_PRDT_CD": "01", "OVRS_EXCG_CD": "NASD", "PDNO": "IEF", "ORD_QTY": "3",
                  "OVRS_ORD_UNPR": "95.48", "ORD_SVR_DVSN_CD": "0", "ORD_DVSN": "00"}
 
 
